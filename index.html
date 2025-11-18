@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Minds Raised Without Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f5f3f0;
+      --card-bg: #ffffff;
+      --text-main: #1e1b18;
+      --text-muted: #5f5b55;
+      --accent: #2f3640;
+      --border: #e0ddd8;
+      --max-width: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fdfaf7 0, #f3f0ec 45%, #ece7e0 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: var(--max-width);
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.06),
+        0 0 0 1px rgba(0, 0, 0, 0.03);
+      padding: 32px 28px 28px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 56px 24px;
+      }
+      .hero-card {
+        padding: 40px 40px 32px;
+      }
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 3.2fr) minmax(260px, 2.1fr);
+        gap: 40px;
+        align-items: flex-start;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.06);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.8);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4b5563;
+    }
+
+    h1 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 2.1rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      color: #17130f;
+    }
+
+    .subhead {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.06);
+      color: #6b655e;
+      background: rgba(250,248,245,0.9);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 18px 0 20px;
+    }
+
+    .hero-text p {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cta-card {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px dashed rgba(0,0,0,0.12);
+      background: #faf6f2;
+      font-size: 0.86rem;
+      color: #47413a;
+    }
+
+    .cta-card strong {
+      font-weight: 600;
+    }
+
+    .side-card {
+      margin-top: 26px;
+      padding: 16px 18px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: linear-gradient(145deg, #f9f6f1, #f5f1eb);
+      font-size: 0.85rem;
+      color: #4b4640;
+    }
+
+    .side-card h2 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .side-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #17130f;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #6b655e;
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8a8278;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #17130f;
+      color: #f8f5f1;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.08s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+      background: #11100e;
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    }
+
+    .cta-note {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #7b756d;
+      text-align: center;
+    }
+
+    .side-list {
+      margin: 10px 0 4px;
+      padding-left: 16px;
+    }
+
+    .side-list li {
+      margin-bottom: 4px;
+    }
+
+    .footnote {
+      margin-top: 26px;
+      font-size: 0.76rem;
+      color: #8b837a;
+      text-align: center;
+    }
+
+    .sections {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .sections {
+        margin-top: 36px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    .section-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 22px;
+      border: 1px solid rgba(0,0,0,0.04);
+      padding: 16px 16px 14px;
+      font-size: 0.86rem;
+      color: #49433e;
+    }
+
+    .section-card h3 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+      color: #1b1713;
+    }
+
+    .section-card p {
+      margin-bottom: 6px;
+    }
+
+    .section-list {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+
+    .section-list li {
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero-card">
+      <div class="hero-layout">
+        <div class="hero-main">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            For minds raised without form
+          </div>
+          <h1>Inner architecture for a generation that never learned to stand.</h1>
+          <p class="subhead">
+            A quiet €7 tool for people who grew up with freedom, comfort, and emotional noise – but no real structure.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">Overthinking</span>
+            <span class="pill">Relationship chaos</span>
+            <span class="pill">Soft burnout</span>
+            <span class="pill">Study paralysis</span>
+            <span class="pill">Identity fog</span>
+          </div>
+
+          <hr class="divider">
+
+          <div class="hero-text">
+            <p>You weren&rsquo;t raised into adulthood. You were raised into emotional noise – feelings, freedom, expression, vibes, coping.</p>
+            <p>No one taught you how to think clearly, contain your emotions, choose a path, or hold yourself together when life leans on you.</p>
+            <p>So your mind collapses under its own weight. Loud thoughts. Fragile focus. Relationships that feel like walking on glass. A constant sense of being &ldquo;too much&rdquo; and &ldquo;not enough&rdquo; at the same time.</p>
+            <p>This isn&rsquo;t personal failure. It&rsquo;s missing architecture.</p>
+          </div>
+
+          <div class="cta-card">
+            <strong>This tool doesn&rsquo;t promise transformation.</strong> It gives you something much rarer: a small, repeatable structure your mind can trust when everything inside you feels like static.
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="side-card">
+            <div class="side-meta">
+              <div>
+                <div class="meta-label">Digital download</div>
+                <div class="price">€7 <span>· one-time</span></div>
+              </div>
+              <div>
+                <div class="meta-label">Format</div>
+                <div style="font-size:0.8rem;color:#6b655e;">PDF / Printable</div>
+              </div>
+            </div>
+
+            <p>12 pages of inner architecture for when your head is too loud, your chest is too full, and your to-do list feels like a threat.</p>
+
+            <ul class="side-list">
+              <li>Clarity &amp; decision frameworks</li>
+              <li>Pre-study &amp; pre-work reset pages</li>
+              <li>Emotional containment steps (without therapy-speak)</li>
+              <li>Identity &amp; direction scaffolds</li>
+            </ul>
+
+            <a class="cta-button" href="#" target="_blank" rel="noopener noreferrer">
+              Get the structure
+            </a>
+            <div class="cta-note">Instant access. No account, no upsell, no bullshit.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="sections">
+        <article class="section-card">
+          <h3>Why this exists</h3>
+          <p>
+            You grew up with comfort, choice, and language for your feelings – but not with elders, rites of passage, or a clear shape for adulthood.
+          </p>
+          <p>
+            This project is for people who were never taught how to suffer normally, decide calmly, or stand inside themselves without panicking.
+          </p>
+        </article>
+
+        <article class="section-card">
+          <h3>What it actually is</h3>
+          <p>
+            A compact set of pages you return to when your inner world feels unmanageable: before studying, before answering a difficult message, before spiralling.
+          </p>
+          <ul class="section-list">
+            <li>&ldquo;Name the situation in one sentence&rdquo; pages</li>
+            <li>Smallest-next-step decision layouts</li>
+            <li>Overthinking interruption prompts</li>
+            <li>Identity &amp; direction calibration spreads</li>
+          </ul>
+        </article>
+
+        <article class="section-card">
+          <h3>What it is not</h3>
+          <p>
+            No pastel journaling. No &ldquo;you got this&rdquo; quotes. No productivity theatre. No pseudo-therapy.
+          </p>
+          <p>
+            This is not a personality test, a mindset course, or a promise to change your life. It is a simple piece of inner furniture: somewhere solid for your mind to sit.
+          </p>
+        </article>
+      </div>
+
+      <p class="footnote">
+        If the world doesn&rsquo;t feel loud inside you, you don&rsquo;t need this. If it does, you&rsquo;ll know exactly why it was made.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
